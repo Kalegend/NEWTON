@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Newton International School</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            background: #f7fafc;
+            padding-top: 120px;
+            padding-bottom: 40px;
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-header h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .auth-header p {
+            color: #718096;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .btn-register {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-register:hover {
+            background: #5a67d8;
+        }
+        
+        .btn-register:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .auth-switch a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message {
+            background: #c6f6d5;
+            color: #2f855a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .role-specific-fields {
+            display: none;
+        }
+        
+        .role-specific-fields.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <!-- Top contact bar -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="contact-info">
+                        <span class="contact-item">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                            </svg>
+                            Mohammedia, Morocco
+                        </span>
+                        <span class="contact-item">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                            </svg>
+                            info@newton-school.ma
+                        </span>
+                    </div>
+                    <div class="social-links">
+                        <span class="phone">+212 5XX-XXXXXX</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-content">
+                    <!-- Logo -->
+                    <a href="index.html" class="logo">
+                        <img src="newt.png" alt="Newton International School Logo" class="logo-img">
+                    </a>
+
+                    <!-- Desktop navigation -->
+                    <div class="nav-menu">
+                        <a href="index.html" class="nav-link">Home</a>
+                        <a href="about.html" class="nav-link">About</a>
+                        <a href="academics.html" class="nav-link">Academics</a>
+                        <a href="admissions.html" class="nav-link">Admissions</a>
+                        <a href="student-life.html" class="nav-link">Student Life</a>
+                        <a href="news.html" class="nav-link">News</a>
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </div>
+
+                    <!-- CTA buttons -->
+                    <div class="nav-actions">
+                        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Join Newton International School</p>
+            </div>
+            
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+            
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required onchange="toggleRoleFields()">
+                        <option value="">Select your role</option>
+                        <option value="STUDENT">Student</option>
+                        <option value="TEACHER">Teacher</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </div>
+                
+                <!-- Student specific fields -->
+                <div id="studentFields" class="role-specific-fields">
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId" name="studentId">
+                    </div>
+                    <div class="form-group">
+                        <label for="gradeLevel">Grade Level</label>
+                        <select id="gradeLevel" name="gradeLevel">
+                            <option value="">Select grade level</option>
+                            <option value="PRESCHOOL">Preschool</option>
+                            <option value="ELEMENTARY">Elementary</option>
+                            <option value="MIDDLE_SCHOOL">Middle School</option>
+                            <option value="HIGH_SCHOOL">High School</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth</label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth">
+                    </div>
+                    <div class="form-group">
+                        <label for="parentName">Parent/Guardian Name</label>
+                        <input type="text" id="parentName" name="parentName">
+                    </div>
+                    <div class="form-group">
+                        <label for="parentEmail">Parent/Guardian Email</label>
+                        <input type="email" id="parentEmail" name="parentEmail">
+                    </div>
+                </div>
+                
+                <!-- Teacher specific fields -->
+                <div id="teacherFields" class="role-specific-fields">
+                    <div class="form-group">
+                        <label for="teacherId">Teacher ID</label>
+                        <input type="text" id="teacherId" name="teacherId">
+                    </div>
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" name="department">
+                    </div>
+                </div>
+                
+                <!-- Admin specific fields -->
+                <div id="adminFields" class="role-specific-fields">
+                    <div class="form-group">
+                        <label for="adminId">Admin ID</label>
+                        <input type="text" id="adminId" name="adminId">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <button type="submit" class="btn-register" id="registerBtn">
+                    Create Account
+                </button>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Creating account...</p>
+                </div>
+            </form>
+            
+            <div class="auth-switch">
+                <p>Already have an account? <a href="login.html">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        
+        // Add default users if none exist
+        if (users.length === 0) {
+            users = [
+                {
+                    id: 1,
+                    email: 'admin@newton-school.ma',
+                    password: 'admin123',
+                    firstName: 'System',
+                    lastName: 'Administrator',
+                    role: 'ADMIN'
+                },
+                {
+                    id: 2,
+                    email: 'teacher@newton-school.ma',
+                    password: 'teacher123',
+                    firstName: 'John',
+                    lastName: 'Smith',
+                    role: 'TEACHER'
+                },
+                {
+                    id: 3,
+                    email: 'student@newton-school.ma',
+                    password: 'student123',
+                    firstName: 'Alice',
+                    lastName: 'Johnson',
+                    role: 'STUDENT'
+                }
+            ];
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        function toggleRoleFields() {
+            const role = document.getElementById('role').value;
+            
+            // Hide all role-specific fields
+            document.getElementById('studentFields').classList.remove('show');
+            document.getElementById('teacherFields').classList.remove('show');
+            document.getElementById('adminFields').classList.remove('show');
+            
+            // Show relevant fields based on role
+            if (role === 'STUDENT') {
+                document.getElementById('studentFields').classList.add('show');
+            } else if (role === 'TEACHER') {
+                document.getElementById('teacherFields').classList.add('show');
+            } else if (role === 'ADMIN') {
+                document.getElementById('adminFields').classList.add('show');
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('registerBtn').disabled = true;
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('registerBtn').disabled = false;
+        }
+
+        function redirectToDashboard(role) {
+            let dashboardUrl = '';
+            switch(role) {
+                case 'STUDENT':
+                    dashboardUrl = 'dashboard-student.html';
+                    break;
+                case 'TEACHER':
+                    dashboardUrl = 'dashboard-teacher.html';
+                    break;
+                case 'ADMIN':
+                    dashboardUrl = 'dashboard-admin.html';
+                    break;
+                default:
+                    dashboardUrl = 'index.html';
+            }
+            window.location.href = dashboardUrl;
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Validate passwords match
+            if (data.password !== data.confirmPassword) {
+                showError('Passwords do not match!');
+                return;
+            }
+            
+            // Check if email already exists
+            const existingUser = users.find(u => u.email === data.email);
+            if (existingUser) {
+                showError('An account with this email already exists!');
+                return;
+            }
+            
+            showLoading();
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                // Create new user
+                const newUser = {
+                    id: users.length + 1,
+                    email: data.email,
+                    password: data.password,
+                    firstName: data.firstName,
+                    lastName: data.lastName,
+                    role: data.role,
+                    ...data // Include role-specific fields
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                localStorage.setItem('currentUser', JSON.stringify(newUser));
+                
+                showSuccess('Account created successfully! Redirecting...');
+                
+                setTimeout(() => {
+                    redirectToDashboard(newUser.role);
+                }, 1500);
+            }, 1000);
+        });
+
+        // Check if user is already logged in
+        window.addEventListener('load', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                redirectToDashboard(user.role);
+            }
+        });
+    </script>
+</body>
+</html>

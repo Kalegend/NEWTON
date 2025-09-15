@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Newton International School</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --newton-green: #0B542B;
+            --newton-green-light: #0F6B37;
+            --newton-green-dark: #083E21;
+            --newton-gold: #D9B44A;
+            --newton-gold-light: #E5C96B;
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding-top: 120px;
+            padding-bottom: 40px;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(11, 84, 43, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            border: 1px solid rgba(11, 84, 43, 0.05);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--newton-green);
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .auth-header p {
+            color: #6b7280;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--newton-green);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--newton-gold);
+            box-shadow: 0 0 0 3px rgba(217, 180, 74, 0.1);
+        }
+        
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, var(--newton-green) 0%, var(--newton-green-dark) 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(11, 84, 43, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(11, 84, 43, 0.4);
+        }
+        
+        .btn-login:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 25px;
+        }
+        
+        .auth-switch p {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            border: 1px solid #fecaca;
+        }
+        
+        .success-message {
+            background: #f0fdf4;
+            color: #16a34a;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--newton-gold);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .account-info {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #0ea5e9;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .account-info h4 {
+            color: var(--newton-green);
+            margin: 0 0 10px 0;
+            font-size: 16px;
+        }
+
+        .account-info .account-item {
+            margin: 5px 0;
+            font-family: monospace;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .reset-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .reset-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Newton School Portal</h1>
+                <p>Sign in to access your dashboard</p>
+            </div>
+            
+            <div class="account-info">
+                <h4>🔑 System Accounts</h4>
+                <div class="account-item"><strong>Admin:</strong> ADM001 / admin123</div>
+                <div class="account-item"><strong>Teacher:</strong> TCH001 / teacher123</div>
+                <div class="account-item"><strong>Student:</strong> STU001 / student123</div>
+                <div style="margin-top: 10px; padding: 10px; background: #e0f2fe; border-radius: 6px; font-size: 12px;">
+                    <strong>Note:</strong> Users can login with their ID (ADM001, TCH001, STU001) or email address
+                </div>
+                <button class="reset-btn" onclick="resetSystem()">Reset System</button>
+            </div>
+            
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email Address or ID</label>
+                    <input type="text" id="email" name="email" required placeholder="Enter email or ID" autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="btn-login" id="loginBtn">
+                    Access Portal
+                </button>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Signing in...</p>
+                </div>
+            </form>
+            
+            <div class="auth-switch">
+                <p><strong>Need an account?</strong> Contact school administration for access credentials.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize system data
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        
+        const defaultUsers = [
+            {
+                id: 1,
+                email: 'admin@newton-school.ma',
+                password: 'admin123',
+                firstName: 'System',
+                lastName: 'Administrator',
+                role: 'ADMIN',
+                adminId: 'ADM001',
+                isVerified: true,
+                isActive: true,
+                isSuperAdmin: true,
+                isProtected: true,
+                department: 'Administration',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 2,
+                email: 'teacher@newton-school.ma',
+                password: 'teacher123',
+                firstName: 'John',
+                lastName: 'Smith',
+                role: 'TEACHER',
+                teacherId: 'TCH001',
+                isVerified: true,
+                isActive: true,
+                department: 'Mathematics',
+                subjects: ['Mathematics', 'Physics'],
+                experience: 5,
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 3,
+                email: 'student@newton-school.ma',
+                password: 'student123',
+                firstName: 'Alice',
+                lastName: 'Johnson',
+                role: 'STUDENT',
+                studentId: 'STU001',
+                isVerified: true,
+                isActive: true,
+                gradeLevel: 'HIGH_SCHOOL',
+                classId: 'CLASS001',
+                parentName: 'Robert Johnson',
+                parentPhone: '+212-600-123456',
+                dateOfBirth: '2005-03-15',
+                createdAt: new Date().toISOString()
+            }
+        ];
+
+        // Initialize system
+        function initializeSystem() {
+            let needsUpdate = false;
+            
+            for (const defaultUser of defaultUsers) {
+                const existingUser = users.find(u => u.email === defaultUser.email);
+                if (!existingUser) {
+                    users.push(defaultUser);
+                    needsUpdate = true;
+                }
+            }
+            
+            if (needsUpdate) {
+                localStorage.setItem('users', JSON.stringify(users));
+                console.log('System initialized with default users');
+            }
+        }
+
+        // Reset system
+        function resetSystem() {
+            users = [...defaultUsers];
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('classes', JSON.stringify([]));
+            localStorage.setItem('subjects', JSON.stringify([]));
+            localStorage.setItem('grades', JSON.stringify([]));
+            localStorage.setItem('homework', JSON.stringify([]));
+            localStorage.setItem('calendar', JSON.stringify([]));
+            showSuccess('System reset successfully! You can now login.');
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            successDiv.style.display = 'none';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            const errorDiv = document.getElementById('errorMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            errorDiv.style.display = 'none';
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        // Show loading
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('loginBtn').disabled = true;
+            document.getElementById('loginBtn').textContent = 'Signing in...';
+        }
+
+        // Hide loading
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('loginBtn').disabled = false;
+            document.getElementById('loginBtn').textContent = 'Access Portal';
+        }
+
+        // Redirect to dashboard
+        function redirectToDashboard(role) {
+            let dashboardUrl = '';
+            switch(role) {
+                case 'STUDENT':
+                    dashboardUrl = 'dashboard-student.html';
+                    break;
+                case 'TEACHER':
+                    dashboardUrl = 'dashboard-teacher.html';
+                    break;
+                case 'ADMIN':
+                    dashboardUrl = 'dashboard-admin.html';
+                    break;
+                default:
+                    dashboardUrl = 'index.html';
+            }
+            
+            setTimeout(() => {
+                window.location.href = dashboardUrl;
+            }, 1000);
+        }
+
+        // Handle login form submission
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            console.log('Login attempt:', email, password);
+            console.log('Available users:', users);
+            
+            showLoading();
+            
+            // Simulate API delay
+            setTimeout(() => {
+                const user = users.find(u => 
+                    (u.email === email || u.adminId === email || u.teacherId === email || u.studentId === email) && 
+                    u.password === password
+                );
+                
+                if (user) {
+                    if (!user.isActive) {
+                        hideLoading();
+                        showError('Your account has been deactivated. Please contact administration.');
+                        return;
+                    }
+                    
+                    if (user.role === 'TEACHER' && !user.isVerified) {
+                        hideLoading();
+                        showError('Your teacher account is pending admin verification. Please contact administration.');
+                        return;
+                    }
+                    
+                    // Store user and redirect
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    showSuccess('Login successful! Redirecting...');
+                    
+                    setTimeout(() => {
+                        redirectToDashboard(user.role);
+                    }, 1500);
+                } else {
+                    hideLoading();
+                    showError('Invalid email or password. Please check your credentials and try again.');
+                }
+            }, 1000);
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            initializeSystem();
+            
+            // Check if user is already logged in
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                try {
+                    const user = JSON.parse(currentUser);
+                    if (user.role) {
+                        showSuccess('Already logged in. Redirecting...');
+                        setTimeout(() => {
+                            redirectToDashboard(user.role);
+                        }, 1000);
+                    }
+                } catch (e) {
+                    localStorage.removeItem('currentUser');
+                }
+            }
+        });
+
+        // Make functions globally available
+        window.resetSystem = resetSystem;
+        window.handleLogin = handleLogin;
+    </script>
+</body>
+</html>

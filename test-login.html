@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login System - Newton International School</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .test-header h1 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .test-accounts {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .test-accounts h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .account-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3182ce;
+        }
+        
+        .account-card h4 {
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .account-card p {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .test-btn.primary {
+            background: #3182ce;
+            color: white;
+        }
+        
+        .test-btn.primary:hover {
+            background: #2c5aa0;
+            transform: translateY(-2px);
+        }
+        
+        .test-btn.secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .test-btn.secondary:hover {
+            background: #cbd5e0;
+            transform: translateY(-2px);
+        }
+        
+        .features {
+            margin-top: 30px;
+        }
+        
+        .features h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            color: #4a5568;
+        }
+        
+        .feature-list li::before {
+            content: "✅";
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🎓 Newton School Login System</h1>
+            <p>Test the student management system with these sample accounts</p>
+        </div>
+        
+        <div class="test-accounts">
+            <h3>Sample Test Accounts</h3>
+            
+            <div class="account-card">
+                <h4>👨‍💼 Admin Account</h4>
+                <p><strong>Email:</strong> admin@newton-school.ma | <strong>Password:</strong> admin123</p>
+                <p>Full system administration - manage users, subjects, and view all data</p>
+            </div>
+            
+            <div class="account-card">
+                <h4>👨‍🏫 Teacher Account</h4>
+                <p><strong>Email:</strong> teacher@newton-school.ma | <strong>Password:</strong> teacher123</p>
+                <p>Grade management - add grades, view students, track performance</p>
+            </div>
+            
+            <div class="account-card">
+                <h4>👨‍🎓 Student Account</h4>
+                <p><strong>Email:</strong> student@newton-school.ma | <strong>Password:</strong> student123</p>
+                <p>Student dashboard - view grades, track progress, access academic info</p>
+            </div>
+        </div>
+        
+        <div class="test-buttons">
+            <a href="login.html" class="test-btn primary">🔐 Login Page</a>
+            <a href="register.html" class="test-btn secondary">📝 Register Page</a>
+            <a href="index.html" class="test-btn secondary">🏠 Home Page</a>
+        </div>
+        
+        <div class="features">
+            <h3>System Features</h3>
+            <ul class="feature-list">
+                <li>Role-based authentication (Student, Teacher, Admin)</li>
+                <li>Student dashboard with grade tracking and GPA calculation</li>
+                <li>Teacher dashboard for grade management and student oversight</li>
+                <li>Admin dashboard for complete system management</li>
+                <li>Grade categories: Homework, Quiz, Exam, Project, Participation</li>
+                <li>Responsive design that works on all devices</li>
+                <li>Secure login with session management</li>
+                <li>Real-time grade calculations and statistics</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #e6fffa; border-radius: 8px; border-left: 4px solid #38b2ac;">
+            <h4 style="color: #2d3748; margin-bottom: 10px;">🚀 Quick Start</h4>
+            <p style="color: #4a5568; margin: 0;">Click "Login Page" above, then use any of the sample accounts to test the system. Each role has different permissions and features!</p>
+        </div>
+    </div>
+</body>
+</html>

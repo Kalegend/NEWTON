@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Debug Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .debug-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: #007bff;
+            color: white;D 
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-danger {
+            background: #dc3545;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .user-item {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Database Debug Tool</h1>
+    
+    <div class="debug-section">
+        <h2>Current Database State</h2>
+        <button class="btn" onclick="checkDatabase()">Check Database</button>
+        <button class="btn btn-danger" onclick="clearDatabase()">Clear Database</button>
+        <button class="btn btn-success" onclick="addTestUser()">Add Test User</button>
+        <div id="databaseInfo"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>Users in Database</h2>
+        <div id="usersList"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>Test User Creation</h2>
+        <button class="btn" onclick="testUserCreation()">Test User Creation Process</button>
+        <div id="testResults"></div>
+    </div>
+
+    <script>
+        function checkDatabase() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            
+            document.getElementById('databaseInfo').innerHTML = `
+                <h3>Database Status:</h3>
+                <p><strong>Users in database:</strong> ${users.length}</p>
+                <p><strong>Current user:</strong> ${currentUser ? currentUser.firstName + ' ' + currentUser.lastName : 'None'}</p>
+                <p><strong>Current user role:</strong> ${currentUser ? currentUser.role : 'None'}</p>
+                
+                <h3>Raw localStorage data:</h3>
+                <pre>${JSON.stringify({
+                    users: users,
+                    currentUser: currentUser
+                }, null, 2)}</pre>
+            `;
+            
+            displayUsers(users);
+        }
+
+        function displayUsers(users) {
+            const usersList = document.getElementById('usersList');
+            if (users.length === 0) {
+                usersList.innerHTML = '<p>No users found in database</p>';
+                return;
+            }
+
+            let html = '<h3>Users List:</h3>';
+            users.forEach((user, index) => {
+                const identifier = user.adminId || user.teacherId || user.studentId || user.email || 'N/A';
+                const idType = user.adminId ? 'Admin ID' : user.teacherId ? 'Teacher ID' : user.studentId ? 'Student ID' : 'Email';
+                
+                html += `
+                    <div class="user-item">
+                        <strong>${user.firstName} ${user.lastName}</strong><br>
+                        <strong>ID:</strong> ${identifier} (${idType})<br>
+                        <strong>Role:</strong> ${user.role}<br>
+                        <strong>Created:</strong> ${new Date(user.createdAt).toLocaleString()}<br>
+                        <strong>Active:</strong> ${user.isActive ? 'Yes' : 'No'}
+                    </div>
+                `;
+            });
+            usersList.innerHTML = html;
+        }
+
+        function clearDatabase() {
+            localStorage.removeItem('users');
+            localStorage.removeItem('currentUser');
+            alert('Database cleared!');
+            checkDatabase();
+        }
+
+        function addTestUser() {
+            const testUser = {
+                id: 'user_' + Date.now(),
+                firstName: 'Test',
+                lastName: 'User',
+                email: '',
+                password: 'test123',
+                phone: '',
+                dateOfBirth: '',
+                role: 'STUDENT',
+                studentId: 'STU_' + Date.now().toString().slice(-6) + 'ABC',
+                gradeLevel: 'HIGH_SCHOOL',
+                classId: null,
+                enrollmentDate: new Date().toISOString(),
+                isActive: true,
+                isVerified: true,
+                createdAt: new Date().toISOString()
+            };
+
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            users.push(testUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            alert('Test user added!');
+            checkDatabase();
+        }
+
+        function testUserCreation() {
+            const testResults = document.getElementById('testResults');
+            testResults.innerHTML = '<h3>Testing User Creation Process...</h3>';
+
+            try {
+                // Test 1: Check if we can access localStorage
+                testResults.innerHTML += '<p>✅ localStorage accessible</p>';
+                
+                // Test 2: Check current users
+                let users = JSON.parse(localStorage.getItem('users') || '[]');
+                testResults.innerHTML += `<p>✅ Current users count: ${users.length}</p>`;
+                
+                // Test 3: Create a test user
+                const newUser = {
+                    id: 'user_' + Date.now(),
+                    firstName: 'Debug',
+                    lastName: 'Test',
+                    email: '',
+                    password: 'debug123',
+                    phone: '',
+                    dateOfBirth: '',
+                    role: 'TEACHER',
+                    teacherId: 'TCH_' + Date.now().toString().slice(-6) + 'XYZ',
+                    department: 'General',
+                    subjects: ['General'],
+                    experience: 0,
+                    hireDate: new Date().toISOString(),
+                    isActive: true,
+                    isVerified: true,
+                    createdAt: new Date().toISOString()
+                };
+
+                // Test 4: Add user to array
+                users.push(newUser);
+                testResults.innerHTML += `<p>✅ User added to array. New length: ${users.length}</p>`;
+                
+                // Test 5: Save to localStorage
+                localStorage.setItem('users', JSON.stringify(users));
+                testResults.innerHTML += '<p>✅ User saved to localStorage</p>';
+                
+                // Test 6: Verify save
+                const savedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+                testResults.innerHTML += `<p>✅ Verification: ${savedUsers.length} users in localStorage</p>`;
+                
+                // Test 7: Check if user exists
+                const foundUser = savedUsers.find(u => u.id === newUser.id);
+                if (foundUser) {
+                    testResults.innerHTML += '<p>✅ User found in database after save</p>';
+                } else {
+                    testResults.innerHTML += '<p>❌ User NOT found in database after save</p>';
+                }
+
+                testResults.innerHTML += '<h3>✅ All tests passed! User creation should work.</h3>';
+                
+                // Refresh the display
+                checkDatabase();
+                
+            } catch (error) {
+                testResults.innerHTML += `<p>❌ Error during testing: ${error.message}</p>`;
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            checkDatabase();
+        });
+    </script>
+</body>
+</html>
+

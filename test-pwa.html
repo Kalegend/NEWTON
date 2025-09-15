@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newton School - Test PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b542b">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0b542b 0%, #2d7a3d 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .btn {
+            background: white;
+            color: #0b542b;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .install-btn {
+            background: #ff6b6b;
+            color: white;
+            font-size: 1.5rem;
+            padding: 20px 40px;
+            margin: 20px 0;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Newton School</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 30px;">Complete School Management System</p>
+        
+        <div class="status" id="status">
+            Checking PWA support...
+        </div>
+        
+        <button class="btn install-btn" id="installBtn" style="display: none;">
+            📱 Install Newton School App
+        </button>
+        
+        <div style="margin-top: 30px;">
+            <button class="btn" onclick="window.location.href='index.html'">
+                🏠 Go to Main App
+            </button>
+            <button class="btn" onclick="checkPWAStatus()">
+                🔄 Check PWA Status
+            </button>
+        </div>
+        
+        <div style="margin-top: 30px; font-size: 0.9rem; opacity: 0.8;">
+            <p>Features: Attendance Management, User Management, Multi-language Support</p>
+            <p>Works offline • Installable • Mobile-optimized</p>
+        </div>
+    </div>
+
+    <script>
+        let deferredPrompt;
+        const installBtn = document.getElementById('installBtn');
+        const status = document.getElementById('status');
+        
+        // Check PWA support
+        function checkPWAStatus() {
+            let statusText = '';
+            
+            // Check if service worker is supported
+            if ('serviceWorker' in navigator) {
+                statusText += '✅ Service Worker supported<br>';
+            } else {
+                statusText += '❌ Service Worker not supported<br>';
+            }
+            
+            // Check if manifest is loaded
+            if (document.querySelector('link[rel="manifest"]')) {
+                statusText += '✅ Manifest loaded<br>';
+            } else {
+                statusText += '❌ Manifest not found<br>';
+            }
+            
+            // Check if HTTPS or localhost
+            if (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+                statusText += '✅ Secure context (HTTPS/localhost)<br>';
+            } else {
+                statusText += '❌ Not secure context (need HTTPS)<br>';
+            }
+            
+            status.innerHTML = statusText;
+        }
+        
+        // Listen for beforeinstallprompt event
+        window.addEventListener('beforeinstallprompt', (e) => {
+            console.log('beforeinstallprompt event fired');
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'block';
+            status.innerHTML = '✅ PWA ready to install!<br>Click the install button above.';
+        });
+        
+        // Handle install button click
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response to the install prompt: ${outcome}`);
+                deferredPrompt = null;
+                installBtn.style.display = 'none';
+                status.innerHTML = '✅ App installed successfully!<br>Check your home screen or app drawer.';
+            }
+        });
+        
+        // Listen for app installed event
+        window.addEventListener('appinstalled', (evt) => {
+            console.log('PWA was installed');
+            status.innerHTML = '🎉 App installed successfully!<br>You can now use it like a native app.';
+        });
+        
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then((registration) => {
+                    console.log('SW registered: ', registration);
+                    status.innerHTML += '<br>✅ Service Worker registered';
+                })
+                .catch((registrationError) => {
+                    console.log('SW registration failed: ', registrationError);
+                    status.innerHTML += '<br>❌ Service Worker registration failed';
+                });
+        }
+        
+        // Initial check
+        checkPWAStatus();
+        
+        // Check every 2 seconds
+        setInterval(checkPWAStatus, 2000);
+    </script>
+</body>
+</html>

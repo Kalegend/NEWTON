@@ -1,0 +1,6 @@
+newton-school-app
+build-apk.bat
+exclude.txt
+.git
+node_modules
+*.log
